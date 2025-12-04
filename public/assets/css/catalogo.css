@@ -71,6 +71,10 @@ body main{
     align-items: center;
     gap: 8px;
     font-size: 0.9rem;
+    transition: all .3s ease;
+}
+.btn-agregar:hover{
+    opacity: 0.8;
 }
 
 .btn-agregar span {
@@ -141,4 +145,47 @@ body main{
     position: fixed;
     background-color: rgba(19, 19, 19, 0.5);
     backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+}
+.show{
+    display: flex;
+}
+
+.modal-agregar .content{
+    width: 30%;
+    height: 40%;
+    background-color: #f0f2f5;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.modal-agregar .content .content-formulario{
+    background-color: #ecb6ea;
+    width: 90%;
+    height: 85%;
+}
+.modal-agregar .content .content-formulario .header-content{
+    display: flex;
+    justify-content: space-between;
+}
+.header-content .btn-cerrar{
+    border: none;
+    font-size: 25px;
+}
+.formulario{
+    margin-top: 8%;
+    width: 100%;
+}
+.formulario label{
+    display: flex;
+    flex-direction: column;
+}
+.formulario label input{
+    padding: 10px;
+    border: var(--BorderInput);
+    border-radius: 6px;
 }

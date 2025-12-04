@@ -25,7 +25,8 @@ CREATE TABLE categorias (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(70) NOT NULL, -- Cambiado de "categoria" a "nombre" por limpieza
     id_creador INT NOT NULL, -- Auditoría
-    CONSTRAINT fk_categorias_usuarios FOREIGN KEY (id_creador) REFERENCES usuarios(id) ON UPDATE CASCADE ON DELETE RESTRICT
+    CONSTRAINT fk_categorias_usuarios FOREIGN KEY (id_creador) REFERENCES usuarios(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    fecha TIMESTAMP
 ) ENGINE=InnoDB;
 
 -- 5. Tabla PRODUCTOS (Hija de usuarios y categorías)
@@ -37,5 +38,6 @@ CREATE TABLE productos (
     id_creador INT NOT NULL,
     id_categoria INT NOT NULL,
     CONSTRAINT fk_productos_usuarios FOREIGN KEY (id_creador) REFERENCES usuarios(id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT fk_productos_categorias FOREIGN KEY (id_categoria) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT
+    CONSTRAINT fk_productos_categorias FOREIGN KEY (id_categoria) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    fecha TIMESTAMP
 ) ENGINE=InnoDB;

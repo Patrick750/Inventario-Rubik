@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../public/assets/css/catalogo.css">
+    <script src="../public/assets/js/catalogo.js" defer></script>
     <title>Document</title>
 </head>
 <body>
@@ -19,7 +20,7 @@
                         <th colspan="5">
                             <div class="header-content">
                                 <h2>Gestion de categorias</h2>
-                                <button class="btn-agregar">
+                                <button class="btn-agregar" id="btn-agregar">
                                     <span>+</span> Agregar nueva categoria
                                 </button>
                             </div>
@@ -56,8 +57,22 @@
         </div>
     </main>
         <!-- Modal de agregar y editar -->
-    <div class="modal-agregar">
-        
+    <div class="modal-agregar show" id="modal-agregar">
+        <div class="content">
+            <div class="content-formulario">
+                <div class="header-content">
+                    <h1>Registro de categorias</h1>
+                    <button class="btn-cerrar">&times;</button>
+                </div>
+                <form action="" class="formulario">
+                    <label for="">
+                        Nombre categoria
+                        <input type="text" name="categoria" placeholder="Ingresa la nueva categoria">
+                    </label>
+                    <button></button>
+                </form>
+            </div>
+        </div>
     </div>
 </body>
 </html>

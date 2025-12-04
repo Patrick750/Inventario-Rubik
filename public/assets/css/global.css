@@ -8,4 +8,5 @@
 }
 :root{
     --ColorPrincipal: #005B82;
+    --BorderInput: 2px solid #50505070;
 }
