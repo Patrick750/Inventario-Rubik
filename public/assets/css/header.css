@@ -1,0 +1,52 @@
+@import url(global.css);
+
+header{
+    background-color: #005B82;
+    border-radius: 0 0 10px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+header .content{
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80%;
+}
+header .content .log-nombre{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+header .content .log-nombre .titulo{
+    margin: 0 10px 0 10px;
+    font-weight: bold;
+    color: white;
+}
+header .content .log-nombre img{
+    width: 60px;
+}
+header .content .content-botones{
+    display: flex;    
+    gap: 10px;
+}
+header .content .content-botones .links{
+    text-decoration: none;
+    margin: 0 10px 0 10px;
+    background-color: #f1f9f8;
+    border: none;
+    border-radius: 8px;
+    width: 140px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    
+}
+.links button{
+    display: flex;
+    justify-content: space-between;
+
+}

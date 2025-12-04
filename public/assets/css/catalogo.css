@@ -1,0 +1,144 @@
+@import url(global.css);
+
+body{
+    display: grid;
+    grid-template-rows: 11% 89%;
+}
+body header{
+    width: 100dvw;
+    height: 11dvh;
+    grid-row: 1/2;
+}
+body main{
+    width: 100dvw;
+    height: 89dvh;
+    grid-row: 2/3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fondo{
+    position: absolute;
+    z-index: -1;
+    height: 100dvh;
+    width: 100dvw;
+    margin-top: -11dvh;
+}
+.tabla-categorias {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: sans-serif;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla thead th {
+    background-color: #f0f2f5;
+    padding: 15px 20px;
+    border-bottom: 2px solid #ddd;
+    text-align: left;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-content h2 {
+    color: #004a70;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.btn-agregar {
+    background-color: #00567a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.btn-agregar span {
+    font-size: 1.2rem;
+    line-height: 0;
+}
+
+.tabla tbody tr {
+    border-bottom: 1px solid #ddd;
+}
+
+.tabla tbody td {
+    padding: 15px 10px;
+    vertical-align: middle;
+    color: #333;
+}
+
+.td-img img {
+    width: 50px;
+    height: auto;
+    display: block;
+    margin-left: 10px;
+}
+
+.td-texto {
+    font-size: 0.95rem;
+}
+
+.td-acciones {
+    text-align: right;
+    padding-right: 20px !important;
+}
+
+.acciones-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btns {
+    border: none;
+    width: 45px;
+    height: 35px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+}
+
+.btns:hover {
+    opacity: 0.8;
+}
+
+.btn-editar {
+    background-color: #00608c;
+}
+
+.btn-eliminar {
+    background-color: #e53935;
+}
+
+/*Modales*/
+.modal-agregar{
+    width: 100dvw;
+    height: 100dvh;
+    position: fixed;
+    background-color: rgba(19, 19, 19, 0.5);
+    backdrop-filter: blur(10px);
+}

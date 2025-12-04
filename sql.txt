@@ -1,0 +1,41 @@
+-- 1. Crear la base de datos (Opcional si ya la tienes creada)
+CREATE DATABASE IF NOT EXISTS inventariorubik CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE inventariorubik;
+
+-- 2. Tabla ROLES (Padre de usuarios)
+CREATE TABLE roles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(20) NOT NULL
+) ENGINE=InnoDB;
+
+-- 3. Tabla USUARIOS (Hija de roles, Padre de categorías y productos)
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    documento VARCHAR(15) NOT NULL UNIQUE,
+    correo VARCHAR(50) NOT NULL UNIQUE,
+    nombre VARCHAR(30) NOT NULL,
+    apellido VARCHAR(30) NOT NULL,
+    contrasena VARCHAR(255) NOT NULL, -- 255 es ideal para hashes encriptados
+    id_rol INT NOT NULL,
+    CONSTRAINT fk_usuarios_roles FOREIGN KEY (id_rol) REFERENCES roles(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- 4. Tabla CATEGORIAS (Hija de usuarios)
+CREATE TABLE categorias (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(70) NOT NULL, -- Cambiado de "categoria" a "nombre" por limpieza
+    id_creador INT NOT NULL, -- Auditoría
+    CONSTRAINT fk_categorias_usuarios FOREIGN KEY (id_creador) REFERENCES usuarios(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- 5. Tabla PRODUCTOS (Hija de usuarios y categorías)
+CREATE TABLE productos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL, -- Cambiado de "producto" a "nombre"
+    stock INT NOT NULL DEFAULT 0,
+    precio DECIMAL(10, 2) NOT NULL, -- Ejemplo: 99999999.99
+    id_creador INT NOT NULL,
+    id_categoria INT NOT NULL,
+    CONSTRAINT fk_productos_usuarios FOREIGN KEY (id_creador) REFERENCES usuarios(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT fk_productos_categorias FOREIGN KEY (id_categoria) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB;
