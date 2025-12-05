@@ -44,7 +44,7 @@ body{
     border: 2px solid #50505070;
     transition: all .5s ease;   
     border-radius: 6px;
-    height: 35px;
+    padding: 10px;
 }
 .content-formulario label input:focus{
     border: 2px solid var(--ColorPrincipal);
@@ -84,4 +84,28 @@ body{
 .logo{
     width: 20%;
     height: 90%;
+}
+
+.mensaje-error{
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(19, 19, 19, .5);
+    padding: 15px;
+    margin-top: 30px;
+    display: none;
+    position: relative;
+    overflow: hidden;
+    color: red;
+    text-shadow: 0 0 10px rgba(221, 61, 49, 1);
+}
+.mensaje-error .show{
+    display: flex;
+}
+.mensaje-error::before{
+    content: '';
+    position: absolute;
+    background-color: red;
+    height: 100%;
+    width: 6px;
+    left: 0;
+    top: 0;
 }

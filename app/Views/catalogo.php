@@ -61,15 +61,19 @@
         <div class="content">
             <div class="content-formulario">
                 <div class="header-content">
-                    <h1>Registro de categorias</h1>
-                    <button class="btn-cerrar">&times;</button>
+                    <h2>Registro de categorias</h2>
+                    <button class="btn-cerrar" id="btn-cerrar">&times;</button>
                 </div>
                 <form action="" class="formulario">
                     <label for="">
                         Nombre categoria
                         <input type="text" name="categoria" placeholder="Ingresa la nueva categoria">
                     </label>
-                    <button></button>
+                    <label for="">
+                        Descripcion
+                        <textarea name="descripcion" placeholder="Descripcion"></textarea>
+                    </label>
+                    <a class="registrar" href="">Registrar</a>
                 </form>
             </div>
         </div>

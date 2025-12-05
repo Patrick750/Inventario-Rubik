@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <script src="../public/assets/js/login.js" defer></script>
     <title>Document</title>
 </head>
 <body>
@@ -18,16 +19,18 @@
                     <img src="../public/assets/img/logo.png" class="logo" alt="">
                     <h3>Inicio de <br> sesion</h3>
                 </div>
-                <form action="" class="formulario">
+                <form action="<?= BASE_URL ?>/login" class="formulario" id="id-formulario" method="POST">
                     <label for="">
                         Correo
-                        <input type="text" placeholder="Ingresa tu correo">
+                        <input type="text" name="correo" placeholder="Ingresa tu correo">
                     </label>
                     <label for="">
                         Contraseña
-                        <input type="password" placeholder="•••••••">
+                        <input type="password" name="contraseña" placeholder="•••••••">
                     </label>
                     <button class="login" type="submit">Iniciar sesion</button>
+
+                    <div class="mensaje-error" id="error"></div>
                 </form>
             </div>
         </div>

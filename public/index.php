@@ -10,4 +10,7 @@
     $method = $_SERVER['REQUEST_METHOD'];
 
     $router->path($uri, $method);
+
+    $url = $_ENV['APP_URL'] ?? 'http://localhost/Inventario-Rubik/public';
+    define('BASE_URL', $url);
 ?>
