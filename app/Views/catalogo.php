@@ -57,7 +57,7 @@
         </div>
     </main>
         <!-- Modal de agregar y editar -->
-    <div class="modal-agregar show" id="modal-agregar">
+    <div class="modal-agregar" id="modal-agregar">
         <div class="content">
             <div class="content-formulario">
                 <div class="header-content">

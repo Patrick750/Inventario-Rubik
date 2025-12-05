@@ -1,7 +1,7 @@
 <?php
     try{
         $host = $_ENV['DB_HOST'] ?? 'localhost';
-        $db = $_ENV['DB_NAME'] ?? 'test';
+        $db = $_ENV['DB_NAME'] ?? 'inventariorubik';
         $user = $_ENV['DB_USER'] ?? 'root';
         $password = $_ENV['DB_PASSWORD'] ?? '';
         $charset = "utf8mb4";

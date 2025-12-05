@@ -6,6 +6,7 @@
         }
         
         function Login(){
+            session_start();
             $pdo = require BASE_PATH . '/config/db.php';
             if($_SERVER['REQUEST_METHOD'] == 'POST'){
                 $correo = $_POST['correo'];
@@ -18,15 +19,19 @@
                     if($usuario){
 
                         $contraseña = $_POST['contraseña'];
-                        if($usuario && $usuario['contraseña'] == $contraseña){
+                        if($usuario && $usuario['contrasena'] == $contraseña){
                             $_SESSION['nombre'] = $usuario['nombre'];
                             $_SESSION['apellido'] = $usuario['apellido'];
                             $_SESSION['documento'] = $usuario['documento'];
                             $_SESSION['correo'] = $usuario['correo'];
                             $_SESSION['rol'] = $usuario['id_rol'];
-
-                            header('Location: /categorias');
-                            exit();
+                            $_SESSION['logueado'] = true;
+                            
+                            echo json_encode([
+                                'exito' => true,
+                                'ruta' =>  '/categorias'
+                            ]);
+                            exit;
                         }else{
                             echo json_encode([
                                 'exito' => false,
@@ -44,7 +49,7 @@
                 }catch (\PDOException $e){
                         echo json_encode([
                             'exito' => false,
-                            'error' => 'Error' . $e
+                            'error' => 'Error: ' . $e
                         ]);
                         exit;
                 }
@@ -54,4 +59,4 @@
         }
     }
 
-?>
+?>  

@@ -22,15 +22,15 @@
                 <form action="<?= BASE_URL ?>/login" class="formulario" id="id-formulario" method="POST">
                     <label for="">
                         Correo
-                        <input type="text" name="correo" placeholder="Ingresa tu correo">
+                        <input type="email" name="correo" id="correo" placeholder="Ingresa tu correo">
                     </label>
                     <label for="">
                         Contraseña
-                        <input type="password" name="contraseña" placeholder="•••••••">
+                        <input type="password" name="contraseña" id="contraseña" placeholder="•••••••">
                     </label>
                     <button class="login" type="submit">Iniciar sesion</button>
 
-                    <div class="mensaje-error" id="error"></div>
+                    <div class="mensajeError" id="error"></div>
                 </form>
             </div>
         </div>

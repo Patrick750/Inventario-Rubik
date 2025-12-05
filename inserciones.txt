@@ -1,0 +1,7 @@
+INSERT INTO roles (nombre) VALUES ('super admin'),('admin'),('usuario')
+
+
+INSERT INTO 
+	usuarios (documento,correo,nombre,apellido,contrasena,id_rol)
+VALUES
+	('1118364706','ortizpatrick@gmail.com','Patrick','Ortiz','pac131',1)
