@@ -10,6 +10,13 @@
     <title>Document</title>
 </head>
 <body>
+    <?php
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        $nombre = $_SESSION['nombre'];
+    ?>
     <header>
         <div class="content">
             <div class="log-nombre">
@@ -20,7 +27,7 @@
                 <a href="" class="links">Categorias</a>
                 <a href="" class="links">Productos</a>
                 <button href="" class="links">
-                    Usuario
+                    <?php echo $nombre; ?>
                         <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
@@ -28,6 +35,10 @@
             </div>
         </div>
     </header>
+
+    <div class="modal-perfil show">
+
+    </div>
 
 </body>
 </html>

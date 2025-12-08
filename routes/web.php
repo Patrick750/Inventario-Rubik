@@ -1,7 +1,8 @@
 <?php
 
     $router->get('/login', 'Usuario@MostrarLogin');
-    $router->get('/categorias', 'Productos@Vista');
     $router->post('/login', 'Usuario@Login');
-
+    $router->post('/categorias', 'Productos@AgregarCategoria');
+    $router->get('/categorias', 'Productos@Vista');
+    $router->get('/api/categorias', 'Productos@VistaTabla');
 ?>

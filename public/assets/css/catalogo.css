@@ -232,3 +232,41 @@ textarea{
     transform: translateY(-4%);
     box-shadow: 0 0 15px rgba(65, 65, 65, .5);
 }
+
+.panel_error{
+    padding: 8px;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    display: none;
+}
+.panel_error.show{
+    display: flex;
+    border: solid 1px var(--color-notificaciones);
+    box-shadow: 0 0 10px var(--color-notificaciones);
+    color: var(--color-letras-notificaciones);
+    animation: aparecer .4s ease;
+}
+@keyframes aparecer{
+    from{
+        opacity: 0;
+        transform: translateY(0);
+    }
+    to{
+        opacity: 0.8;
+        transform: translateY(10%);
+    }
+}
+.panel_error p{
+    margin-left: 20px;
+    text-shadow: 0 0 10px var(--color-notificaciones);
+}
+.panel_error::before{
+    content: '';
+    height: 100%;
+    width: 5px;
+    top: 0;
+    left: 0;
+    background-color: var(--color-notificaciones);
+    position: absolute;
+}

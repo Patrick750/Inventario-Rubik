@@ -8,6 +8,9 @@
     <title>Document</title>
 </head>
 <body>
+    <script>
+        const BASE_URL = "<?= BASE_URL ?>";
+    </script>
     <?php
         include_once(__DIR__ .'/layouts/header.php');
     ?>
@@ -27,32 +30,7 @@
                         </th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td class="td-img">
-                            <img src="ruta/a/tu/imagen.png" alt="Cubo">
-                        </td>
-                        <td class="td-texto">
-                            <strong>Nombre de la categoria</strong>
-                        </td>
-                        <td class="td-texto">descripcion</td>
-                        <td class="td-texto">cantidad por categoria</td>
-                        <td class="td-acciones">
-                            <div class="acciones-wrapper">
-                                <button class="btns btn-editar">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
-                                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-                                    </svg>
-                                </button>
-                                <button class="btns btn-eliminar">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
-                                        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
-                                    </svg>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                    </tbody>
+                <tbody class="contenido-tabla"></tbody>
             </table>
         </div>
     </main>
@@ -64,18 +42,22 @@
                     <h2>Registro de categorias</h2>
                     <button class="btn-cerrar" id="btn-cerrar">&times;</button>
                 </div>
-                <form action="" class="formulario">
-                    <label for="">
+                <form action="<?= BASE_URL ?>/categorias" class="formulario" id="formulario" method="POST">
+                    <label>
                         Nombre categoria
                         <input type="text" name="categoria" placeholder="Ingresa la nueva categoria">
                     </label>
-                    <label for="">
+                    <label>
                         Descripcion
                         <textarea name="descripcion" placeholder="Descripcion"></textarea>
                     </label>
-                    <a class="registrar" href="">Registrar</a>
+                    <button class="registrar" type="submit">Registrar</button>
+                    <div class="panel_error" id="panel_error"></div>
                 </form>
             </div>
+        </div>
+        <div class="content">
+
         </div>
     </div>
 </body>

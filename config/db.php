@@ -6,7 +6,7 @@
         $password = $_ENV['DB_PASSWORD'] ?? '';
         $charset = "utf8mb4";
     
-        $dns = "mysql:host=$host;dbname=$db;charset?$charset";
+        $dns = "mysql:host=$host;dbname=$db;charset=$charset";
     
         $options = [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -17,6 +17,7 @@
         $pdo = new PDO($dns, $user, $password, $options);
     
         return $pdo;
+        
     }catch (\PDOException $e){
         throw new \PDOException($e->getMessage(), (int)$e->getCode());
     }
