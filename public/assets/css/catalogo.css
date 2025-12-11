@@ -139,7 +139,7 @@ body main{
 }
 
 /*Modales*/
-.modal-agregar{
+.modal-agregar, .modal-eliminar{
     width: 100dvw;
     height: 100dvh;
     position: fixed;
@@ -150,11 +150,14 @@ body main{
     align-items: center;
 
 }
-.show{
+.modal-agregar.show{
+    display: flex;
+}
+.modal-eliminar.show{
     display: flex;
 }
 
-.modal-agregar .content{
+.modal-agregar .content, .modal-eliminar .content{
     width: 30%;
     padding: 20px;
     height: min-content;
@@ -181,15 +184,35 @@ body main{
     height: 85%;
     padding: 20px;
 }
-.modal-agregar .content .content-formulario .header-content{
+.modal-agregar .content .content-formulario .header-content, .modal-eliminar .header-content{
     display: flex;
     justify-content: space-between;
     border-bottom: solid 1px rgba(58, 58, 58, .5);
     border-radius: 0 0 5px 5px;
+    margin-bottom: 10px;
 }
 .header-content .btn-cerrar{
     border: none;
     font-size: 25px;
+}
+.botones{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+.botones button{
+    width: 48%;
+    border: none;
+    color: white;
+    padding: 10px 0 10px 0;
+    border-radius: 5px;
+}
+.botones .eliminar{
+    background-color: var(--color-notificaciones);
+}
+.botones .cancelar{
+    background-color: var(--ColorPrincipal);
 }
 .formulario{
     margin-top: 8%;

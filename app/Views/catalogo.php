@@ -23,7 +23,10 @@
                         <th colspan="5">
                             <div class="header-content">
                                 <h2>Gestion de categorias</h2>
-                                <button class="btn-agregar" id="btn-agregar">
+                                <button 
+                                    class="btn-agregar"
+                                    id="btn-agregar"
+                                    data-action="agregar">
                                     <span>+</span> Agregar nueva categoria
                                 </button>
                             </div>
@@ -37,10 +40,10 @@
         <!-- Modal de agregar y editar -->
     <div class="modal-agregar" id="modal-agregar">
         <div class="content">
-            <div class="content-formulario">
+            <div class="content-formulario"  id="content-formulario">
                 <div class="header-content">
                     <h2>Registro de categorias</h2>
-                    <button class="btn-cerrar" id="btn-cerrar">&times;</button>
+                    <button class="btn-cerrar" id="btn-cerrar-registro">&times;</button>
                 </div>
                 <form action="<?= BASE_URL ?>/categorias" class="formulario" id="formulario" method="POST">
                     <label>
@@ -56,8 +59,20 @@
                 </form>
             </div>
         </div>
+    </div>
+    <div class="modal-eliminar" id="modal-eliminar">
         <div class="content">
-
+            <div class="content-formulario">
+                <div class="header-content">
+                    <h2>Eliminar categoria</h2>
+                    <button class="btn-cerrar" id="btn-cerrar-eliminar">&times;</button>
+                </div>
+                <p>Deceas eliminar la categoria "fghjk"</p>
+                <div class="botones">
+                    <button class="cancelar" id="cancelar">Cancelar</button>
+                    <button class="eliminar" id="eliminar">Eliminar</button>
+                </div>
+            </div>
         </div>
     </div>
 </body>

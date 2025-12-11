@@ -19,6 +19,7 @@
                         U.nombre AS nombre_usuario,
                         C.nombre AS categoria,
                         C.descripcion,
+                        C.id AS id_categoria,
                         COALESCE(SUM(P.id_categoria), 0) AS total_productos
                     FROM 
                         usuarios U
@@ -103,6 +104,52 @@
                     exit;
                 }
 
+            }
+        }
+
+        public function EliminarCategoria(){
+            require BASE_PATH . '/config/db.php';
+            ob_clean(); 
+            header('Content-Type: application/json');
+
+            try{
+                $json = file_get_contents('php://input');
+                $datos = json_decode($json, true);
+
+                $id = $datos['id'] ?? '';
+
+                if($id == ''){
+                    echo json_encode([
+                        'exito' => false,
+                        'ms' => 'No se encontro el id'
+                    ]); 
+                    return;
+                }
+                
+                $SqlElimanar = "DELETE FROM categorias WHERE id = :id";
+                $Sentencia = $pdo->prepare($SqlElimanar);
+                $Sentencia->execute([
+                    'id' => $id
+                ]);
+
+                if($Sentencia){
+                    echo json_encode([
+                        'exito' => true,
+                        'ms' => 'La categoria se elimino exitosamente'
+                    ]);
+                }else{
+                    echo json_encode([
+                        'exito' => false,
+                        'ms' => 'Error al eliminar la categoria'
+                    ]);
+                }
+
+
+            }catch(\PDOException $e){
+                echo json_encode([
+                    'exito' => false,
+                    'ms' => 'Error de BD: ' . $e->getMessage()
+                ]);
             }
         }
     }
